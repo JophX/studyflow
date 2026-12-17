@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.clasp.json
+.clasprc.json
+scratch_inspect/webapp.html
+scratch/gas_push/
+*.log

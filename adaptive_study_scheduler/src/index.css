@@ -1,0 +1,105 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html, body, #root {
+    min-height: 100%;
+    width: 100%;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  /* A GRID'S ONE COLUMN IS NEVER WIDER THAN ITS BOX (2026-09-29). A plain `grid` stacks its children in one implicit
+     column sized `auto`, which grows to the widest child's min-content: one long course or part name kept on one line
+     (`truncate`) made Today's side cards 408 px on a 360 px phone, an opened Work card 886 px, and Focus's side
+     column run off the right edge at every width (body hides the overflow, so it was cut off, not scrollable). The
+     column is now minmax(0, 1fr), so a truncated line is truncated. Any grid-cols-* utility still sets its own columns:
+     the utilities layer outranks this base layer. */
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body {
+    @apply antialiased bg-ground text-ink;
+    overflow-x: hidden;
+    font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 15px;
+    font-feature-settings: "cv11", "ss01";
+    letter-spacing: -0.006em;
+  }
+
+  h1, h2, h3 { letter-spacing: -0.015em; }
+
+  /* THE TIMETABLE'S TYPE (2026-10-02). Times, counts and durations are what this app is made of, so they get a face of
+     their own: Archivo, narrowed, with lining tabular figures. `.tabular` was already on every one of them. */
+  .tabular {
+    font-family: var(--font-figure);
+    font-stretch: 87.5%;
+    font-variant-numeric: tabular-nums lining-nums;
+    letter-spacing: 0;
+  }
+  /* page titles and the hero line: the same face at full width, heavy */
+  .display {
+    font-family: var(--font-figure);
+    font-stretch: 92%;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: var(--sf-ink);
+    color: var(--sf-on-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--sf-focus);
+    outline-offset: 2px;
+  }
+
+}
+
+/* the running block's one glow, in its kind colour (set as --glow on the element) */
+@keyframes sf-breathe {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--glow, var(--sf-kind-study)) 0%, transparent); }
+  50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--glow, var(--sf-kind-study)) 22%, transparent); }
+}
+.sf-glow { animation: sf-breathe 3.2s ease-in-out infinite; }
+/* a native checkbox drawn like the round-cornered ticks of Focus and the Passport (design round 5): same box, same green */
+.sf-check { appearance: none; -webkit-appearance: none; flex-shrink: 0; width: 1.25rem; height: 1.25rem; border-radius: 6px; border: 1.5px solid var(--sf-rule); background: transparent center / 70% no-repeat; cursor: pointer; }
+.sf-check:hover { border-color: var(--sf-ok); }
+.sf-check:checked { background-color: var(--sf-ok); border-color: var(--sf-ok); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
+.sf-check:focus-visible { outline: 2px solid var(--sf-ink); outline-offset: 2px; }
+.sf-check:disabled { opacity: 0.5; cursor: default; }
+@media (prefers-reduced-motion: reduce) { .sf-glow { animation: none; } }
+
+/* the sleep boundary in the time grid */
+.sf-hatch {
+  background-image: repeating-linear-gradient(135deg, var(--sf-rule) 0 1px, transparent 1px 7px);
+}
+
+/* the activity hairline: a short bar crossing the top edge while a change is on its way (ActivityBar.tsx) */
+@keyframes sf-activity-run {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(300%); }
+}
+.sf-activity { animation: sf-activity-run 1.1s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .sf-activity { animation: none; width: 100%; opacity: 0.5; }
+}
+
+/* the day's moment (DayDoneBurst.tsx): an arc for each bit: sideways at an even pace (x), up to --dy and then falling
+   past it (y, eased like a throw), turning, and fading at the end */
+@keyframes sf-burst-x { from { transform: translateX(0); } to { transform: translateX(var(--dx)); } }
+@keyframes sf-burst-y {
+  0% { transform: translateY(0) rotate(0deg) scale(0.5); opacity: 0; animation-timing-function: cubic-bezier(0.2, 0.8, 0.4, 1); }
+  10% { opacity: 1; }
+  40% { transform: translateY(var(--dy)) rotate(calc(var(--rot) * 0.4)) scale(1); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6); }
+  75% { opacity: 1; }
+  100% { transform: translateY(calc(var(--dy) * -0.2 + 120px)) rotate(var(--rot)) scale(1); opacity: 0; }
+}
+.sf-burst-x { animation: sf-burst-x 1.3s linear both; }
+.sf-burst-y { animation: sf-burst-y 1.3s both; }

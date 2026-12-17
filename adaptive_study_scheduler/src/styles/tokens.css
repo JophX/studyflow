@@ -1,0 +1,145 @@
+/* StudyFlow design tokens (Era 3, Phase 2). The only file that names a colour.
+
+   Components use role names (bg-surface, text-muted, border-rule, bg-kind-study), never palette names: a raw palette
+   class anywhere in src/ fails scratch/overhaul/probe_e2_tokens.js. Light is :root, dark is .dark (the class App puts
+   on <html>). Kind hexes are Google Calendar's own event colours, so the cockpit and the calendar agree (kinds.ts). */
+
+:root {
+  /* neutrals: warm stone */
+  --sf-ground: #f6f5f3;
+  --sf-surface: #ffffff;
+  --sf-sunk: #efedea;
+  --sf-rule: #e4e1dd;
+  --sf-ink: #1c1917;
+  --sf-muted: #6f6964;
+  --sf-faint: #a39d97;
+  /* interaction: ink, and the text drawn on it */
+  --sf-on-ink: #fafaf9;
+  --sf-focus: #1c1917;
+
+  /* state: used by the load strip, meters and verdicts, never decoratively */
+  --sf-ok: #15803d;
+  --sf-attention: #b45309;
+  --sf-over: #b91c1c;
+  --sf-ok-soft: #e7f5ec;
+  --sf-attention-soft: #fdf1e1;
+  --sf-over-soft: #fbe9e9;
+
+  /* kind: Google Calendar's event colours (kinds.ts) */
+  --sf-kind-class: #616161;
+  --sf-kind-study: #039be5;
+  --sf-kind-prep: #7986cb;
+  --sf-kind-catchup: #f6bf26;
+  --sf-kind-examprep: #8e24aa;
+  --sf-kind-exam: #d50000;
+  --sf-kind-rest: #33b679;
+  --sf-kind-done: #0b8043;
+  --sf-kind-personal: #a8a29e;
+
+  /* the kinds of a day's time (Q128, focus_day.js): one blue, ordered light -> steady -> hard (more is darker on a light
+     surface); validated as an ordinal ramp (dataviz validate_palette.js --ordinal: monotone, visible steps, one hue) */
+  --sf-band-light: #86b6ef;
+  --sf-band-steady: #4a8fe0;
+  --sf-band-hard: #1d5bb0;
+
+  --sf-shadow-overlay: 0 18px 48px -12px rgb(28 25 23 / 0.28), 0 2px 6px rgb(28 25 23 / 0.08);
+}
+
+.dark {
+  --sf-ground: #0f0e0d;
+  --sf-surface: #1a1816;
+  --sf-sunk: #141311;
+  --sf-rule: #2c2926;
+  --sf-ink: #f4f3f1;
+  --sf-muted: #a8a19a;
+  --sf-faint: #736d67;
+  --sf-on-ink: #1a1816;
+  --sf-focus: #f4f3f1;
+
+  --sf-ok: #4ade80;
+  --sf-attention: #fbbf24;
+  --sf-over: #f87171;
+  --sf-ok-soft: #0f2a1a;
+  --sf-attention-soft: #2e2208;
+  --sf-over-soft: #2e1111;
+
+  --sf-kind-personal: #78716c;
+
+  /* on a dark surface more is brighter: its own steps, validated against #1a1816 */
+  --sf-band-light: #2f72cf;
+  --sf-band-steady: #5598e7;
+  --sf-band-hard: #9cc4f2;
+
+  --sf-shadow-overlay: 0 18px 48px -12px rgb(0 0 0 / 0.6), 0 2px 6px rgb(0 0 0 / 0.4);
+}
+
+@theme inline {
+  --color-ground: var(--sf-ground);
+  --color-surface: var(--sf-surface);
+  --color-sunk: var(--sf-sunk);
+  --color-rule: var(--sf-rule);
+  --color-ink: var(--sf-ink);
+  --color-muted: var(--sf-muted);
+  --color-faint: var(--sf-faint);
+  --color-on-ink: var(--sf-on-ink);
+  --color-focus: var(--sf-focus);
+
+  --color-ok: var(--sf-ok);
+  --color-attention: var(--sf-attention);
+  --color-over: var(--sf-over);
+  --color-ok-soft: var(--sf-ok-soft);
+  --color-attention-soft: var(--sf-attention-soft);
+  --color-over-soft: var(--sf-over-soft);
+
+  --color-kind-class: var(--sf-kind-class);
+  --color-kind-study: var(--sf-kind-study);
+  --color-kind-prep: var(--sf-kind-prep);
+  --color-kind-catchup: var(--sf-kind-catchup);
+  --color-kind-examprep: var(--sf-kind-examprep);
+  --color-kind-exam: var(--sf-kind-exam);
+  --color-kind-rest: var(--sf-kind-rest);
+  --color-kind-done: var(--sf-kind-done);
+  --color-kind-personal: var(--sf-kind-personal);
+
+  --color-band-light: var(--sf-band-light);
+  --color-band-steady: var(--sf-band-steady);
+  --color-band-hard: var(--sf-band-hard);
+
+  /* two faces: Inter reads, Archivo (narrowed by .tabular / .display in index.css) counts and heads */
+  --font-figure: "Archivo", "Inter", system-ui, sans-serif;
+
+  /* one type scale: 12 · 13 · 15 · 18 · 24 · 32, plus micro (11) for the dense week grid and load strip only, and
+     the focus clock */
+  --text-micro: 11px;
+  --text-micro--line-height: 14px;
+  --text-caption: 12px;
+  --text-caption--line-height: 16px;
+  --text-small: 13px;
+  --text-small--line-height: 18px;
+  --text-body: 15px;
+  --text-body--line-height: 22px;
+  --text-title: 18px;
+  --text-title--line-height: 24px;
+  --text-heading: 24px;
+  --text-heading--line-height: 30px;
+  --text-display: 32px;
+  --text-display--line-height: 38px;
+  /* the departure line's time on Today (2026-10-02) */
+  --text-figure: 44px;
+  --text-figure--line-height: 1;
+  --text-figure-lg: 64px;
+  --text-figure-lg--line-height: 1;
+  --text-clock: 72px;
+  --text-clock--line-height: 1;
+  --text-clock-lg: 96px;
+  --text-clock-lg--line-height: 1;
+
+  /* radius: chips and grid entries, controls, surfaces, sheet tops */
+  --radius-chip: 6px;
+  --radius-control: 8px;
+  --radius-surface: 14px;
+  --radius-sheet: 20px;
+
+  /* depth: only the overlay casts a shadow */
+  --shadow-overlay: var(--sf-shadow-overlay);
+}
